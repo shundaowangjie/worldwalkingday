@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <title>管理后台 — World Walking Day 济南</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <header><h1>管理员后台</h1></header>
+  <main>
+    <section>
+      <h2>新增活动</h2>
+      <form method="post" action="{{ url_for('admin_new_event') }}">
+        <label>标题：<input name="title" required></label><br>
+        <label>日期（YYYY-MM-DD）：<input name="date" required></label><br>
+        <label>地点：<input name="location"></label><br>
+        <label>描述：<textarea name="description"></textarea></label><br>
+        <button type="submit">添加</button>
+      </form>
+    </section>
+    <section>
+      <h2>已有活动</h2>
+      <ul>
+      {% for e in events %}
+        <li>{{ e['date'] }} — {{ e['title'] }} · <a href="{{ url_for('admin_regs', event_id=e['id']) }}">查看报名</a></li>
+      {% endfor %}
+      </ul>
+    </section>
+  </main>
+  <footer><p>请使用 Basic Auth 登录（环境变量 ADMIN_USER / ADMIN_PASS）</p></footer>
+</body>
+</html>

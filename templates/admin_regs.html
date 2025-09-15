@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <title>报名列表 — 管理后台</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <header><h1>报名列表</h1></header>
+  <main>
+    <p><a href="{{ url_for('admin_index') }}">返回后台</a></p>
+    {% if regs %}
+      <table>
+        <thead><tr><th>姓名</th><th>电话</th><th>备注</th><th>时间</th></tr></thead>
+        <tbody>
+        {% for r in regs %}
+          <tr><td>{{ r['name'] }}</td><td>{{ r['phone'] }}</td><td>{{ r['remarks'] }}</td><td>{{ r['created_at'] }}</td></tr>
+        {% endfor %}
+        </tbody>
+      </table>
+    {% else %}
+      <p>暂无报名。</p>
+    {% endif %}
+  </main>
+</body>
+</html>

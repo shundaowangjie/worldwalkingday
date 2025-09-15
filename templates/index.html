@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <title>World Walking Day - 济南分站</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <header><h1>World Walking Day — 济南分站</h1></header>
+  <main>
+    <section class="hero">
+      <p>欢迎加入2025 世界步行日（济南站）—— 一滴水，联通世界！</p>
+    </section>
+    <section>
+      <h2>近期活动</h2>
+      {% if events %}
+        <ul class="events">
+        {% for e in events %}
+          <li>
+            <a href="{{ url_for('event_detail', event_id=e['id']) }}">{{ e['title'] }}</a>
+            <div class="meta">{{ e['date'] }} · {{ e['location'] or '待定' }}</div>
+          </li>
+        {% endfor %}
+        </ul>
+      {% else %}
+        <p>暂无活动。管理员可登录后台添加。</p>
+      {% endif %}
+    </section>
+  </main>
+  <footer>
+    <p>© World Walking Day — 济南分站</p>
+  </footer>
+</body>
+</html>
